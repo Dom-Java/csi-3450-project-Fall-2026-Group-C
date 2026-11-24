@@ -1,0 +1,118 @@
+
+
+Overdue items:
+
+Select RET_DATE, CHECK_DUE, ITEM_ID
+FROM RETURNED as A, CHECKOUT as B, ITEM as C
+WHERE RET_DATE > CHECK_DUE 
+
+Overdue items with patrons:
+
+Select RET_DATE, CHECK_DUE, ITEM_ID, D.PAT_ID, D.PAT_FNAME, D.PAT_LNAME
+FROM RETURNED as A, CHECKOUT as B, ITEM as C, PATRON as D
+WHERE RET_DATE > CHECK_DUE
+
+Checked Out patrons:
+
+
+SELECT A.PAT_ID, A.CHECK_ID, A.CHECK_OUT 
+FROM CHECKOUT as A
+
+Find all items of a certain time:
+
+SELECT ITEM_TYPE
+FROM ITEM
+WHERE ITEM_TYPE = 'type placeholder'
+
+Find checked out items:
+
+SELECT A.ITEM_ID, A.CHECK_ID
+FROM CHECKOUT_LINE as A
+
+
+Insert checkout/return/donation:
+
+INSERT INTO CHECKOUT 
+(CHECK_OUT, CHECK_DUE, PAT_ID, LI_ID)
+VALUES()
+
+INSERT INTO RETURNED 
+(RET_DATE, PAT_ID, LI_ID)
+VALUES()
+
+INSERT INTO DONATION
+(DONOR_ID, DONATE_DATE, DONATE_NUMITEMS)
+VALUES()
+
+
+Insert/delete item (and corresponding subtype table entry):
+
+DELETE FROM ITEMS
+WHERE   C_ID = #, 
+	DONATE_ID = #, 
+	ITEM_TITLE = placeholder, 
+	ITEM_DATE = placeholder, 
+	ITEM_GENRE = placeholder, 
+	ITEM_ISOUT = placeholder, 
+	ITEM_TYPE = placeholder
+
+DELETE FROM ITEM_CD
+WHERE   ITEM_ID = #,
+	CD_COUNT = #,
+	CD_LEN = #
+	
+DELETE FROM ITEM_MOVIE
+WHERE 	ITEM_ID = #,
+	MOV_RATING = placeholder,
+	MOV_LEN = #
+
+DELETE FROM ITEM_BOOK
+WHERE	ITEM_ID = #,
+	BOOK_PUB =  placeholder,
+	BOOK_NUMPAGES = #,
+
+Insert/delete patron/librarian/donor/creator:
+
+INSERT INTO PATRON
+(PAT_ID, PAT_FNAME, PAT_LNAME, PAT_JOINED)
+VALUES()
+
+
+INSERT LIBRARIAN
+(LI_ID, LI_FNAME, LI_LNAME, LI_EMAIL, LI_SAL, LI_HIRED)
+VALUES()
+
+
+INSERT INTO DONOR
+(DONOR_ID, DONOR_FNAME, DONOR_LNAME, DONOR_CONTACT)
+VALUES()
+
+INSERT CREATOR
+(C_FNAME, C_LNAME)
+VALUES()
+
+DELETE FROM PATRON
+WHERE   PAT_ID = #, 
+	PAT_FNAME = placeholder, 
+	PAT_LNAME = placeholder, 
+	PAT_JOINED = placeholder
+
+DELETE FROM LIBRARIAN
+WHERE   LI_ID = #, 
+	LI_FNAME = placeholder, 
+	LI_LNAME = placeholder, 
+	LI_EMAIL = placeholder, 
+	LI_SAL = #, 
+	LI_HIRED = placeholder
+
+DELETE FROM DONOR
+WHERE 	DONOR_ID = #,
+      	DONOR_FNAME = placeholder, 
+     	DONOR_LNAME = placeholder, 
+      	DONOR_CONTACT = placeholder
+
+DELETE FROM CREATOR
+WHERE 	C_ID = #,
+	C_FNAME = placeholder,
+	C_LNAME = placeholder
+
