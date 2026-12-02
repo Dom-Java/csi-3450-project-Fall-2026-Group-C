@@ -2,10 +2,10 @@ import pyodbc
 
 connection = pyodbc.connect(
     "DRIVER={ODBC Driver 17 for SQL Server};"
-    "SERVER=AAABATTERY;"
-    "DATABASE=Library_CSI3450_GroupC;"
-    "UID=aterr;PWD=3791;"
+    "SERVER=THEME\\SQLEXPRESS02;DATABASE=CSI_project;"
+    "Trusted_Connection=yes;"
     "Encrypt=yes;TrustServerCertificate=yes;"
+
 )
 cursor = connection.cursor()
 
@@ -13,7 +13,8 @@ greeting = "Welcome to the library's inventory management system! Type a number 
 options = '''
 1   View checked-out items
 2   View the creator(s) with the most items in the library
-3   Write a custom query (you must adhere to SQL syntax!)
+3   Write a custom SELECT query (you must adhere to SQL syntax!)
+4   Write a custom INSERT or DELETE query
 0   Close the connection and end this session (your changes will be automatically committed)
 '''
 errorMsg = "An error occurred while executing the query. Try again or close the connection."
@@ -48,13 +49,20 @@ while selected != 0:
             except:
                 print(errorMsg)
         case 3:
-            query = input()
+            query = (input())
+            
+            cursor.execute(query)
+            for row in cursor.fetchall():
+                    print(row)
+
+        case 4:
             try:
+                query = (input())
                 cursor.execute(query)
-                for row in cursor.fetchall():
-                    print(" ".join(row))
+                print("row update status: update successful")
             except:
-                print(errorMsg)
+                print("row update status: update failed (error)")
+
         case 0:
             break
     
