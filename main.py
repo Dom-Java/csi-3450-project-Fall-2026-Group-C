@@ -59,9 +59,9 @@ while selected != 0:
             try:
                 query = (input())
                 cursor.execute(query)
-                print("1 row affected")
+                print("row update status: update successful")
             except:
-                print("error: update failed")
+                print("row update status: update failed (error)")
 
         case 0:
             break
